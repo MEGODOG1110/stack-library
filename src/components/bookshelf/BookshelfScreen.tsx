@@ -97,7 +97,7 @@ export function BookshelfScreen({ books, areas, tags, initialKeyword = "", initi
   function filterBooks(query: string, conditions: ShelfFilters) {
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
     return books.filter((book) => {
-    const searchable = normalize([book.title, ...book.authors, book.isbn ?? "", ...book.tagIds].join(" "));
+    const searchable = normalize([book.title, ...book.authors].join(" "));
     return terms.every((term) => searchable.includes(term))
       && (!conditions.areaIds.length || conditions.areaIds.some((id) => book.areaIds.includes(id)))
       && (!conditions.tagIds.length || conditions.tagIds.some((id) => book.tagIds.includes(id)));
@@ -133,10 +133,10 @@ export function BookshelfScreen({ books, areas, tags, initialKeyword = "", initi
       {view === "search" && <form className={styles["SL-ly_bookshelf__filter-form"]} onSubmit={(event) => {
         event.preventDefault(); setKeyword(draftKeyword); setFilters(draft); shelfScroll.current = 0; setView("shelf");
       }}>
-        <label htmlFor="bookshelf-keyword">キーワード</label>
+        <label htmlFor="bookshelf-keyword">タイトル・著者で検索</label>
         <div className={styles["SL-ly_bookshelf__keyword-row"]}>
           <button type="button" aria-label="本棚に戻る" onClick={() => setView("shelf")}><Icon name="back" /></button>
-          <input id="bookshelf-keyword" ref={searchFormInput} type="search" placeholder="タイトル・著者・ISBN" value={draftKeyword} onChange={(event) => setDraftKeyword(event.target.value)} />
+          <input id="bookshelf-keyword" ref={searchFormInput} type="search" placeholder="タイトル・著者で検索" value={draftKeyword} onChange={(event) => setDraftKeyword(event.target.value)} />
         </div>
         {([{ key: "areaIds", label: "分野", options: areas }, { key: "tagIds", label: "検索語", options: tags }] as const).map((group) => <fieldset key={group.key}>
           <legend>{group.label}（複数選択可）</legend>
@@ -154,7 +154,7 @@ export function BookshelfScreen({ books, areas, tags, initialKeyword = "", initi
       <div className={styles["SL-ly_bookshelf__toolbar"]}>
         <label className={styles["SL-el_bookshelf__search"]}>
           <Icon name="search" />
-          <span className={styles["SL-ut_visually-hidden"]}>タイトル・著者・ISBNで検索</span>
+          <span className={styles["SL-ut_visually-hidden"]}>タイトル・著者で検索</span>
           <input ref={shelfSearchInput} type="search" placeholder="タイトル・著者で検索" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
         </label>
         <button ref={filterTrigger} type="button" data-tool="filter" aria-expanded={filterOpen} aria-controls="bookshelf-filter-panel" onClick={() => {
