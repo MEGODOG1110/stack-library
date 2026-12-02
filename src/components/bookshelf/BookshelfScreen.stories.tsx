@@ -43,7 +43,8 @@ export const TitleSortedSearch: Story = {
     const expectedIds = ["ai-dialogue", "ai-documents", "codex", "react", "css-design", "ui-ideas", "figma-mcp", "web-design", "figma-design-system"];
     await expect(canvas.getAllByRole("button", { name: /書籍を確認/ }).map((button) => button.getAttribute("aria-label")?.split(" / ")[0]))
       .toEqual(expectedIds.map((id) => shelfBooks.find((book) => book.id === id)!.title));
-    await expect(canvas.getByRole("status")).toHaveTextContent("9冊");
+    const resultsHeader = canvas.getByRole("heading", { name: "検索結果" }).closest("header")!;
+    await expect(within(resultsHeader).getByRole("status")).toHaveTextContent("9冊");
     const sameTitle = { ...shelfBooks[0], title: "同じ書名", titleReading: "かな２版", id: "a" };
     await expect(compareBooksByTitle(sameTitle, { ...sameTitle, titleReading: "カナ2版" })).toBe(0);
     await expect(compareBooksByTitle(sameTitle, { ...sameTitle, id: "z" })).toBeLessThan(0);
@@ -65,7 +66,8 @@ export const NavigationPreservesConditions: Story = {
     await userEvent.type(input, "未適用の入力");
     await userEvent.click(canvas.getByRole("button", { name: "本棚に戻る" }));
     await expect(canvas.getByRole("searchbox")).toHaveValue("CSS");
-    await expect(canvas.getByRole("status")).toHaveTextContent("2冊");
+    const resultsHeader = canvas.getByRole("heading", { name: "検索結果" }).closest("header")!;
+    await expect(within(resultsHeader).getByRole("status")).toHaveTextContent("2冊");
   },
 };
 export const DesktopManyBooks: Story = {

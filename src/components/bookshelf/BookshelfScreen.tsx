@@ -14,6 +14,7 @@ type Props = {
   tags: readonly ShelfOption[];
   initialKeyword?: string;
   initialFilters?: ShelfFilters;
+  /** 最初に表示する画面。本棚（shelf）または検索（search）。 */
   initialView?: "shelf" | "search";
   error?: string;
   onRetry?: () => void;
